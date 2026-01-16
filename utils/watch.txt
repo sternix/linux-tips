@@ -1,0 +1,5 @@
+watch -n 1 -t date
+
+her bir saniyede title olmadan date komutunu çalıştır
+
+watch -n 1 -t date

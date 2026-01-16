@@ -1,0 +1,12 @@
+sort -u -n ids.txt
+
+-u uniq => | uniq yapamaya gerek yok
+-n numeric sort, normalde string sort yapıyor
+
+---------8<--------------------------
+
+cut -d: -f2 | sort | uniq -c | sort -k1 -r > sonuc.txt
+
+uniq -c -> countları ile birlikte
+-k1 1. kolon, k2 ikinci gibi
+-r reverse, büyükten küçüğe doğru

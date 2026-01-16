@@ -1,0 +1,9 @@
+date -I -d '+1 month'
+
+bir ay sonrası
+
+85 gün sonrası
+date -I -d '+85 days'
+
+date +%F
+2024-11-19
