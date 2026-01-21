@@ -1,0 +1,15 @@
+cmd 1>out 2>err
+
+stdout out dosyasına
+stderr err dosyasına
+ayrı ayrı yazılıyorlar
+
+cmd > out_err 2>&1
+
+hem stdout hem stderr out_err dosyasına yazılıyor
+2 -> stderr
+&1 -> stdout'un referansı
+
+cmd > /dev/null 2>&1
+hem stderr hem stdout çıktıları görmezden geliniyor
+
