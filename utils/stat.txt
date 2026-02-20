@@ -1,0 +1,4 @@
+bir dosyanın user,group id'leri
+
+stat -c "%u %g %n" .
+

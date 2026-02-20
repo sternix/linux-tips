@@ -1,0 +1,41 @@
+apt upgrade
+komutunda güncellenecek paketin conf dosyasının yenisi varsa
+
+ör:
+```
+Setting up zabbix-agent (1:7.0.23-1+debian12) ...
+
+Configuration file '/etc/zabbix/zabbix_agentd.conf'
+ ==> Modified (by you or by a script) since installation.
+ ==> Package distributor has shipped an updated version.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** zabbix_agentd.conf (Y/I/N/O/D/Z) [default=N] ?
+```
+
+şeklinde soruyor,
+ansible yada cron ile güncelleme yaparken,
+evet yada hayır denilmediğinde doğru çalışmayabilir
+mevcut conf dosyalarının korunmasını yeni gelen conf dosyalarının 'paket.conf.dpkg-dist'
+şeklinde oluşturulması için
+ya komut satırından
+
+apt upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"
+
+yada
+
+vim /etc/apt/apt.conf.d/local
+```
+Dpkg::Options {
+   "--force-confdef";
+   "--force-confold";
+}
+```
+
+ile tüm upgrade'lerde bize sormadan mevcut conf'u koruyabiliriz
+
+https://raphaelhertzog.com/2010/09/21/debian-conffile-configuration-file-managed-by-dpkg/
